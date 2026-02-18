@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLF LABS | PREFERENCES INTERACTIVE LAB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-color: #22c55e; /* Green for Productivity/Likes */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #FFFFFF;
+            --text-dim: rgba(255, 255, 255, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, rgba(34, 197, 94, 0.03) 0%, transparent 70%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Branding */
+        header {
+            position: absolute;
+            top: 40px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--text-dim);
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Ultra Glass Card Centralized */
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            width: 85%;
+            max-width: 850px;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            transition: all 0.5s ease;
+        }
+
+        .task-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 36px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Grammar Tip Box */
+        .grammar-tip {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 13px;
+            margin-bottom: 30px;
+            display: none;
+            text-align: center;
+        }
+
+        /* Input Styling */
+        .input-wrapper {
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: 40px;
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--glass-border);
+            color: #fff;
+            font-size: 24px;
+            font-family: 'Space Mono', monospace;
+            text-align: center;
+            padding: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-bottom-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background: var(--text-main);
+            color: #000;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 100px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Progress System */
+        .progress-dots {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 5px;
+            height: 5px;
+            background: var(--glass-border);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 40px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>WOLF LABS | INTERACTIVE LAB 3.0 | LIKES & DISLIKES</header>
+
+    <div class="glass-container" id="container">
+        <div class="task-label" id="taskLabel">Recognition</div>
+        <h1 id="taskTitle">Task 01</h1>
+        
+        <div class="grammar-tip" id="grammarBox">
+            <strong>GRAMMAR ENGINEERING:</strong> For <em>He, She, It</em> → Add <strong>"S"</strong> (She like<strong>s</strong> / He like<strong>s</strong>)
+        </div>
+
+        <p class="question" id="questionText">I ____ pasta. (like / likes)</p>
+        
+        <div class="input-wrapper">
+            <input type="text" id="userInput" placeholder="TYPE ANSWER" autocomplete="off">
+        </div>
+
+        <button class="btn-submit" onclick="checkAnswer()">Confirm Access</button>
+    </div>
+
+    <div class="progress-dots" id="dots"></div>
+
+    <footer id="counter">01 / 30</footer>
+
+    <script>
+        const exercises = [
+            // BASIC LIKES
+            { type: "Recognition", q: "I ____ pasta. (like / likes)", a: "like", tip: false },
+            { type: "Recognition", q: "Sian ____ fish.", a: "likes", tip: true },
+            { type: "Recognition", q: "Buli ____ pizza.", a: "likes", tip: true },
+            { type: "Recognition", q: "Tim and Sian ____ fruit.", a: "like", tip: false },
+            { type: "Recognition", q: "Georgie ____ oranges.", a: "likes", tip: true },
+            
+            // NEGATIVES
+            { type: "Negative", q: "I ____ like rice. (don't / doesn't)", a: "don't", tip: false },
+            { type: "Negative", q: "Sian ____ like rice.", a: "doesn't", tip: true },
+            { type: "Negative", q: "Georgie ____ like nuts.", a: "doesn't", tip: true },
+            { type: "Negative", q: "Tim ____ like jelly.", a: "doesn't", tip: true },
+            { type: "Negative", q: "They ____ like steak.", a: "don't", tip: false },
+
+            // QUESTIONS
+            { type: "Question", q: "____ you like pasta?", a: "Do", tip: false },
+            { type: "Question", q: "____ she like dancing?", a: "Does", tip: true },
+            { type: "Question", q: "____ he like hiking?", a: "Does", tip: true },
+            { type: "Question", q: "____ Buli like video games?", a: "Does", tip: true },
+            { type: "Question", q: "What ____ you like?", a: "do", tip: false },
+
+            // VOCABULARY
+            { type: "Vocab", q: "I like ____. (🍎🍎🍎)", a: "apples", tip: false },
+            { type: "Vocab", q: "I like ____. (🍇🍇🍇)", a: "grapes", tip: false },
+            { type: "Vocab", q: "I like ____. (🍌🍌🍌)", a: "bananas", tip: false },
+            { type: "Vocab", q: "I like ____. (🍕)", a: "pizza", tip: false },
+            { type: "Vocab", q: "I like ____. (🍝)", a: "pasta", tip: false },
+
+            // ACTIVITIES (ING)
+            { type: "Activities", q: "Sian likes ____. (dance)", a: "dancing", tip: true },
+            { type: "Activities", q: "Tim likes ____. (hike)", a: "hiking", tip: true },
+            { type: "Activities", q: "Georgie likes ____ in the sea.", a: "swimming", tip: true },
+            { type: "Activities", q: "Buli likes ____ video games.", a: "playing", tip: true },
+            { type: "Activities", q: "What do you like ____?", a: "doing", tip: false },
+
+            // ADVANCED DRILLS
+            { type: "Drill", q: "He ____ (like) chocolate.", a: "likes", tip: true },
+            { type: "Drill", q: "We ____ (not like) steak.", a: "don't like", tip: false },
+            { type: "Drill", q: "____ she ____ (like) grapes?", a: "does she like", tip: true },
+            { type: "Drill", q: "Georgie and Tim ____ (like) hiking.", a: "like", tip: false },
+            { type: "Ultimatum", q: "Final: 'I ____ English!'", a: "like", tip: false }
+        ];
+
+        let current = 0;
+
+        // Initialize dots
+        const dotsBox = document.getElementById('dots');
+        for(let i=0; i<30; i++){
+            const d = document.createElement('div');
+            d.className = 'dot';
+            dotsBox.appendChild(d);
+        }
+
+        function update() {
+            const ex = exercises[current];
+            document.getElementById('taskLabel').innerText = ex.type;
+            document.getElementById('taskTitle').innerText = `Task ${String(current + 1).padStart(2, '0')}`;
+            document.getElementById('questionText').innerText = ex.q;
+            document.getElementById('userInput').value = "";
+            document.getElementById('grammarBox').style.display = ex.tip ? "block" : "none";
+            document.getElementById('counter').innerText = `${String(current + 1).padStart(2, '0')} / 30`;
+            
+            const ds = document.querySelectorAll('.dot');
+            ds.forEach((d, i) => d.className = i <= current ? 'dot active' : 'dot');
+        }
+
+        function checkAnswer() {
+            const val = document.getElementById('userInput').value.trim().toLowerCase();
+            const ans = exercises[current].a.toLowerCase();
+
+            if (val === ans || val.includes(ans)) {
+                if (current < exercises.length - 1) {
+                    current++;
+                    update();
+                } else {
+                    document.getElementById('container').innerHTML = "<h1>SYSTEM UNLOCKED</h1><p style='color:var(--accent-color)'>PROFICIENCY ATTAINED.</p>";
+                }
+            } else {
+                document.getElementById('userInput').style.borderBottomColor = "#ef4444";
+                setTimeout(() => document.getElementById('userInput').style.borderBottomColor = "var(--glass-border)", 500);
+            }
+        }
+
+        document.getElementById('userInput').addEventListener('keypress', e => { if(e.key === 'Enter') checkAnswer(); });
+
+        update();
+    </script>
+</body>
+</html>
